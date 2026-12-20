@@ -1,11 +1,224 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import '../styles/global.css';
+// TODO [Chatbox]: Uncomment once src/components/Chatbox.astro is created
+// import Chatbox from '../components/Chatbox.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Digital Systems | Websites & Automated Lead Qualification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <div class="container nav-wrapper">
+        <a href="#" class="logo">Nexus Digital Systems</a>
+        <nav>
+          <a href="#proof">Results</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Packages</a>
+          <!-- TODO [FAQ]: Add an #faq section above #get-started and link it here -->
+          <a href="#get-started" class="btn btn-primary" style="padding: 0.5rem 1rem; margin-left: 1.5rem; color: #fff;">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <h1>Turn Website Visitors Into<br />Qualified Leads Automatically</h1>
+          <p>We build fast, modern websites with built-in lead qualification systems so you spend less time chasing tire-kickers and more time closing ready-to-buy clients.</p>
+          <a href="#get-started" class="btn btn-primary">Request a Free Demo</a>
+        </div>
+      </section>
+
+      <!-- Proof: Before & After -->
+      <section id="proof" class="bg-alt">
+        <div class="container">
+          <h2 class="section-title">From Chaos to Closed Deals</h2>
+          <p class="section-subtitle">Stop losing serious buyers to slow replies and scattered messages across WhatsApp and email.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Before</h3>
+              <p>Potential clients leave your site without inquiring, or send vague messages like "How much?" that eat up hours of back-and-forth before you even know their budget.</p>
+            </div>
+            <div class="card featured">
+              <h3>After</h3>
+              <p>Every inquiry runs through a structured intake flow capturing property/project details, budget, and timeline—delivering pre-qualified leads straight to your inbox or pipeline.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="container">
+          <h2 class="section-title">What We Build</h2>
+          <p class="section-subtitle">Practical systems designed for real businesses—no unnecessary tech jargon.</p>
+          <div class="grid-3">
+            <div class="card">
+              <h3>High-Converting Websites</h3>
+              <p>Mobile-first, fast-loading sites tailored to your brand and built to earn trust immediately.</p>
+            </div>
+            <div class="card">
+              <h3>Automated Intake & Quoting</h3>
+              <p>Smart forms that ask the right qualifying questions upfront so you only follow up with serious prospects.</p>
+            </div>
+            <div class="card">
+              <h3>CRM & Pipeline Setup</h3>
+              <p>Every lead is logged automatically with instant notifications so no potential sale slips through the cracks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="bg-alt">
+        <div class="container">
+          <h2 class="section-title">Transparent Packages</h2>
+          <p class="section-subtitle">Choose the foundation that fits where your business is right now. Custom USD quotes available for international clients.</p>
+          <div class="grid-3">
+            <div class="card">
+              <h3>Basic Showroom</h3>
+              <div class="price">R15,000</div>
+              <ul>
+                <li>✓ Mobile-first responsive website</li>
+                <li>✓ Service & project showcase</li>
+                <li>✓ Direct contact / WhatsApp button</li>
+                <li>✓ Fast Cloudflare hosting setup</li>
+              </ul>
+              <a href="#get-started" class="btn btn-outline" style="width: 100%; text-align: center;">Select Basic</a>
+            </div>
+
+            <div class="card featured">
+              <h3>Lead Qualification</h3>
+              <div class="price">R25,000</div>
+              <ul>
+                <li>✓ Everything in Basic Showroom</li>
+                <li>✓ Automated intake & qualification form</li>
+                <li>✓ Instant email / CRM lead routing</li>
+                <li>✓ Local SEO foundations</li>
+              </ul>
+              <a href="#get-started" class="btn btn-primary" style="width: 100%; text-align: center;">Select Qualification</a>
+            </div>
+
+            <div class="card">
+              <h3>Complete Automation</h3>
+              <div class="price">R35,000</div>
+              <ul>
+                <li>✓ Everything in Lead Qualification</li>
+                <li>✓ 24/7 Smart FAQ Assistant included</li>
+                <li>✓ Automated follow-up workflows</li>
+                <li>✓ Analytics & team handover training</li>
+              </ul>
+              <a href="#get-started" class="btn btn-outline" style="width: 100%; text-align: center;">Select Complete</a>
+            </div>
+          </div>
+
+          <!-- Optional Add-On -->
+          <div class="addon-box">
+            <div>
+              <h3>Optional Add-On: 24/7 Smart FAQ Assistant</h3>
+              <p>Trained on your pricing baselines, service areas, and common questions. Answers visitors instantly and captures their details before they reach your inbox.</p>
+            </div>
+            <div style="text-align: right; min-width: 190px;">
+              <div class="addon-price">+R5,500 setup</div>
+              <div style="font-size: 0.9rem; color: #cbd5e1;">+ R750/mo maintenance</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TODO [FAQ]: Insert <section id="faq"> here when ready -->
+
+      <!-- Qualification Form -->
+      <section id="get-started">
+        <div class="container">
+          <h2 class="section-title">Get Started</h2>
+          <p class="section-subtitle">Tell us a bit about your business and we'll follow up with a tailored plan—no lengthy discovery calls required.</p>
+          <div class="form-card">
+            <form id="lead-form" action="https://api.web3forms.com/submit" method="POST">
+              <!-- TODO [Web3Forms]: Replace with your final key if rotating; current key is 91e1e2e6-9ac8-4c2b-93c4-193bf3cb7c88 -->
+              <input type="hidden" name="access_key" value="91e1e2e6-9ac8-4c2b-93c4-193bf3cb7c88" />
+              <input type="hidden" name="subject" value="[Nexus Lead] New Website Inquiry" />
+              <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Thabo Mokoena" required />
+              </div>
+              <div class="form-group">
+                <label for="business">Business Name</label>
+                <input type="text" id="business" name="business" placeholder="e.g. SunPeak Solar" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@business.com" required />
+              </div>
+              <div class="form-group">
+                <label for="package">Interested Package</label>
+                <select id="package" name="package">
+                  <option value="Basic Showroom (R15,000)">Basic Showroom (R15,000)</option>
+                  <option value="Lead Qualification (R25,000)" selected>Lead Qualification (R25,000)</option>
+                  <option value="Complete Automation (R35,000)">Complete Automation (R35,000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label style="font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                  <input type="checkbox" name="addon_chatbot" value="Yes (+R5,500 setup)" style="width: auto;" />
+                  Add optional 24/7 Smart FAQ Assistant (+R5,500 setup)
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="bottleneck">What is your biggest lead or website bottleneck right now?</label>
+                <textarea id="bottleneck" name="bottleneck" rows="3" placeholder="e.g. Getting too many unqualified WhatsApp messages..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+              <p id="form-status" role="status" style="margin-top: 0.75rem; font-size: 0.95rem; font-weight: 500;"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Nexus Digital Systems. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- TODO [Chatbox]: Uncomment <Chatbox /> once src/components/Chatbox.astro is added -->
+    <!-- <Chatbox /> -->
+
+    <script is:inline>
+      const form = document.getElementById('lead-form');
+      const statusEl = document.getElementById('form-status');
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.textContent = 'Sending...';
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+          });
+          const data = await response.json();
+
+          if (data.success) {
+            form.reset();
+            statusEl.textContent = 'Inquiry received. We will reply by email shortly.';
+          } else {
+            statusEl.textContent = 'Could not send right now. Please try again.';
+          }
+        } catch {
+          statusEl.textContent = 'Network error. Please try again.';
+        }
+      });
+    </script>
+  </body>
+</html>
