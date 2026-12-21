@@ -1,0 +1,99 @@
+<div id="nexus-chat">
+  <button id="chat-toggle" type="button" aria-label="Open chat assistant">💬 Ask us</button>
+
+  <div id="chat-window" hidden>
+    <div class="chat-header">
+      <span>Nexus Digital Systems</span>
+      <button id="chat-close" type="button" aria-label="Close chat">✕</button>
+    </div>
+
+    <div id="chat-messages">
+      <div class="msg bot">
+        Hi! I can answer quick questions about packages, pricing, timelines, or the FAQ assistant add-on.
+      </div>
+    </div>
+
+    <div class="chat-quick-btns">
+      <button type="button" data-q="pricing">Pricing?</button>
+      <button type="button" data-q="timeline">Timeline?</button>
+      <button type="button" data-q="chatbot">AI add-on?</button>
+      <button type="button" data-q="email">Inbox routing?</button>
+    </div>
+
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="Type a question..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  #nexus-chat { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 100; font-family: inherit; }
+  #chat-toggle { background: #f97316; color: #fff; border: none; padding: 0.85rem 1.25rem; border-radius: 999px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+  #chat-window { width: 320px; max-width: calc(100vw - 2rem); background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); overflow: hidden; display: flex; flex-direction: column; margin-bottom: 0.75rem; }
+  #chat-window[hidden] { display: none; }
+  .chat-header { background: #0f172a; color: #fff; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 0.95rem; }
+  #chat-close { background: none; border: none; color: #fff; cursor: pointer; font-size: 1rem; }
+  #chat-messages { padding: 1rem; height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; background: #f8fafc; }
+  .msg { padding: 0.6rem 0.85rem; border-radius: 8px; font-size: 0.875rem; line-height: 1.4; max-width: 85%; }
+  .msg.bot { background: #e2e8f0; color: #0f172a; align-self: flex-start; }
+  .msg.user { background: #0f172a; color: #fff; align-self: flex-end; }
+  .chat-quick-btns { display: flex; gap: 0.4rem; padding: 0.5rem 0.75rem; flex-wrap: wrap; background: #fff; border-top: 1px solid #e2e8f0; }
+  .chat-quick-btns button { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.75rem; cursor: pointer; color: #334155; }
+  #chat-form { display: flex; border-top: 1px solid #e2e8f0; }
+  #chat-input { flex: 1; border: none; padding: 0.7rem; font-size: 0.875rem; outline: none; }
+  #chat-form button { background: #0f172a; color: #fff; border: none; padding: 0 1rem; font-weight: 600; cursor: pointer; }
+</style>
+
+<script is:inline>
+  const win = document.getElementById('chat-window');
+  const toggle = document.getElementById('chat-toggle');
+  const closeBtn = document.getElementById('chat-close');
+  const messages = document.getElementById('chat-messages');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+
+  const answers = {
+    pricing: 'Packages are R15,000 (Basic Showroom), R25,000 (Lead Qualification), and R35,000 (Complete Automation). Scroll to #get-started to request a plan.',
+    timeline: 'Most landing pages and intake setups launch in 2 to 4 weeks once your details and copy are ready.',
+    chatbot: 'The Smart FAQ Assistant is +R5,500 setup and R750/mo maintenance as an add-on, or included in Complete Automation.',
+    email: 'Inquiries route straight to your inbox with a subject tag so you can filter them into their own folder. For custom quotes, use #get-started.',
+    default: 'For custom quotes or workflow questions, submit the form under #get-started and we will reply by email.'
+  };
+
+  function addMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = `msg ${who}`;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function reply(text) {
+    const lower = text.toLowerCase();
+    if (lower.includes('price') || lower.includes('cost') || lower.includes('package')) return addMsg(answers.pricing, 'bot');
+    if (lower.includes('time') || lower.includes('long') || lower.includes('week')) return addMsg(answers.timeline, 'bot');
+    if (lower.includes('bot') || lower.includes('ai') || lower.includes('chat') || lower.includes('faq')) return addMsg(answers.chatbot, 'bot');
+    if (lower.includes('mail') || lower.includes('inbox') || lower.includes('form')) return addMsg(answers.email, 'bot');
+    return addMsg(answers.default, 'bot');
+  }
+
+  toggle?.addEventListener('click', () => { win.hidden = !win.hidden; });
+  closeBtn?.addEventListener('click', () => { win.hidden = true; });
+
+  document.querySelectorAll('.chat-quick-btns button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addMsg(btn.textContent, 'user');
+      reply(btn.dataset.q);
+    });
+  });
+
+  chatForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    chatInput.value = '';
+    setTimeout(() => reply(text), 200);
+  });
+</script>

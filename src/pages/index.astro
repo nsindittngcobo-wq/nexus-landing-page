@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 // TODO [Chatbox]: Uncomment once src/components/Chatbox.astro is created
-// import Chatbox from '../components/Chatbox.astro';
+import Chatbox from '../components/Chatbox.astro';
 ---
 
 <html lang="en">
@@ -133,7 +133,31 @@ import '../styles/global.css';
         </div>
       </section>
 
-      <!-- TODO [FAQ]: Insert <section id="faq"> here when ready -->
+     <!-- FAQ -->
+      <section id="faq" class="bg-alt">
+        <div class="container">
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Quick answers on scope, hosting, and add-ons before you submit.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Do I need a new business email to get leads?</h3>
+              <p>No. Forms can route straight to your existing inbox with a subject tag and filter/label so inquiries stay separated.</p>
+            </div>
+            <div class="card">
+              <h3>When are custom backend functions included?</h3>
+              <p>They are part of Complete Automation (R35,000) or quoted separately for webhooks, CRM sync, and live AI routing.</p>
+            </div>
+            <div class="card">
+              <h3>How does the Smart FAQ Assistant add-on work?</h3>
+              <p>It can be added to any package for +R5,500 setup and R750/mo maintenance to answer common questions and point buyers to the form.</p>
+            </div>
+            <div class="card">
+              <h3>How long does a typical build take?</h3>
+              <p>Most landing pages and qualification setups take 2 to 4 weeks depending on content readiness and integrations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Qualification Form -->
       <section id="get-started">
@@ -192,7 +216,7 @@ import '../styles/global.css';
     </footer>
 
     <!-- TODO [Chatbox]: Uncomment <Chatbox /> once src/components/Chatbox.astro is added -->
-    <!-- <Chatbox /> -->
+    <Chatbox /> 
 
     <script is:inline>
       const form = document.getElementById('lead-form');
