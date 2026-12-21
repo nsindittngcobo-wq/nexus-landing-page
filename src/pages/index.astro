@@ -38,89 +38,68 @@ import Chatbox from '../components/Chatbox.astro';
       </section>
 
       <!-- Proof: Before & After -->
-      <section id="proof" class="bg-alt">
-        <div class="container">
-          <h2 class="section-title">From Chaos to Closed Deals</h2>
-          <p class="section-subtitle">Stop losing serious buyers to slow replies and scattered messages across WhatsApp and email.</p>
-          <div class="grid-2">
-            <div class="card">
-              <h3>Before</h3>
-              <p>Potential clients leave your site without inquiring, or send vague messages like "How much?" that eat up hours of back-and-forth before you even know their budget.</p>
-            </div>
-            <div class="card featured">
-              <h3>After</h3>
-              <p>Every inquiry runs through a structured intake flow capturing property/project details, budget, and timeline—delivering pre-qualified leads straight to your inbox or pipeline.</p>
-            </div>
-              <!-- Inside #proof, after .grid-2 -->
-<div class="pipeline-strip" aria-label="Lead qualification pipeline">
-  <div class="pipeline-step">
-    <div class="step-tag">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M13 6l6 6-6 6"/></svg>
-      01 · Capture
-    </div>
-    <strong>Structured Intake</strong>
-    <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem;">Collects business name, tier interest, and bottleneck upfront.</p>
-  </div>
-  <div class="pipeline-step">
-    <div class="step-tag">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-      02 · Route
-    </div>
-    <strong>Tagged Email Delivery</strong>
-    <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem;">Dispatches via Web3Forms with a filterable subject prefix.</p>
-  </div>
-  <div class="pipeline-step">
-    <div class="step-tag">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      03 · Triage
-    </div>
-    <strong>Dedicated Folder</strong>
-    <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem;">Inbox rules file leads straight into your client label.</p>
-  </div>
-</div>
+<section id="proof" class="bg-alt">
+  <div class="container">
+    <h2 class="section-title">From Chaos to Closed Deals</h2>
+    <p class="section-subtitle">Stop losing serious buyers to slow replies and scattered messages across WhatsApp and email.</p>
 
-<div style="margin-top: 2rem;">
-  <div class="lead-preview-card" role="region" aria-label="Sample Lead Preview">
-    <div class="lead-preview-header">
-      <div>
-        <strong>Subject:</strong> [Nexus Lead] New Website Inquiry
+    <div class="grid-2">
+      <div class="card">
+        <h3>Before</h3>
+        <p>Potential clients leave your site without inquiring, or send vague messages like "How much?" that eat up hours of back-and-forth before you even know their budget.</p>
       </div>
-      <span class="lead-badge">Label: Nexus Leads</span>
+      <div class="card featured">
+        <h3>After</h3>
+        <p>Every inquiry runs through a structured intake flow capturing property/project details, budget, and timeline—delivering pre-qualified leads straight to your inbox or pipeline.</p>
+      </div>
+    </div> <!-- CLOSED .grid-2 here -->
+
+    <div class="pipeline-strip" aria-label="Lead qualification pipeline">
+      <div class="pipeline-step">
+        <div class="step-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M13 6l6 6-6 6"/></svg>
+          01 · Capture
+        </div>
+        <strong>Structured Intake</strong>
+        <p>Collects business name, tier interest, and bottleneck upfront.</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+          02 · Route
+        </div>
+        <strong>Tagged Email Delivery</strong>
+        <p>Dispatches via Web3Forms with a filterable subject prefix.</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-tag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          03 · Triage
+        </div>
+        <strong>Dedicated Folder</strong>
+        <p>Inbox rules file leads straight into your client label.</p>
+      </div>
     </div>
-    <div class="lead-rows">
-      <div><span>From</span><span>Thabo Mokoena (thabo@sunpeaksolar.co.za)</span></div>
-      <div><span>Business</span><span>SunPeak Solar</span></div>
-      <div><span>Package</span><span>Complete Automation (R35,000)</span></div>
-      <div><span>Add-On</span><span>24/7 Smart FAQ Assistant (+R5,500 setup)</span></div>
-      <div><span>Bottleneck</span><span>Too many unqualified DMs before site surveys</span></div>
+
+    <div class="lead-preview-wrap">
+      <div class="lead-preview-card" role="region" aria-label="Sample Lead Preview">
+        <div class="lead-preview-header">
+          <div>
+            <strong>Subject:</strong> [Nexus Lead] New Website Inquiry
+          </div>
+          <span class="lead-badge">Label: Nexus Leads</span>
+        </div>
+        <div class="lead-rows">
+          <div class="lead-row"><span>From</span><span>Thabo Mokoena (thabo@sunpeaksolar.co.za)</span></div>
+          <div class="lead-row"><span>Business</span><span>SunPeak Solar</span></div>
+          <div class="lead-row"><span>Package</span><span>Complete Automation (R35,000)</span></div>
+          <div class="lead-row"><span>Add-On</span><span>24/7 Smart FAQ Assistant (+R5,500 setup)</span></div>
+          <div class="lead-row"><span>Bottleneck</span><span>Too many unqualified DMs before site surveys</span></div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Services -->
-      <section id="services">
-        <div class="container">
-          <h2 class="section-title">What We Build</h2>
-          <p class="section-subtitle">Practical systems designed for real businesses—no unnecessary tech jargon.</p>
-          <div class="grid-3">
-            <div class="card">
-              <h3>High-Converting Websites</h3>
-              <p>Mobile-first, fast-loading sites tailored to your brand and built to earn trust immediately.</p>
-            </div>
-            <div class="card">
-              <h3>Automated Intake & Quoting</h3>
-              <p>Smart forms that ask the right qualifying questions upfront so you only follow up with serious prospects.</p>
-            </div>
-            <div class="card">
-              <h3>CRM & Pipeline Setup</h3>
-              <p>Every lead is logged automatically with instant notifications so no potential sale slips through the cracks.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+</section>
 
       <!-- Pricing -->
       <section id="pricing" class="bg-alt">

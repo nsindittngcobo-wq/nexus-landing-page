@@ -379,3 +379,72 @@ h1, h2, h3, .logo {
   border-left: 3px solid var(--accent);
   padding-left: 0.85rem;
 }
+
+.grid-2,
+.grid-3 {
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pipeline-strip {
+  margin-top: 1.75rem;
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pipeline-step svg {
+  flex-shrink: 0;
+}
+
+.pipeline-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lead-preview-wrap {
+  margin-top: 1.75rem;
+}
+
+.lead-rows {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lead-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.lead-row span:first-child {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.lead-row span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .lead-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .lead-row span:last-child {
+    text-align: left;
+  }
+}
