@@ -10,17 +10,18 @@ import Chatbox from '../components/Chatbox.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nexus Digital Systems | Websites & Automated Lead Qualification</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk: wght@600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header>
       <div class="container nav-wrapper">
         <a href="#" class="logo">Nexus Digital Systems</a>
         <nav>
+          <a href="#">Home</a>
           <a href="#proof">Results</a>
           <a href="#services">Services</a>
           <a href="#pricing">Packages</a>
-          <!-- TODO [FAQ]: Add an #faq section above #get-started and link it here -->
           <a href="#get-started" class="btn btn-primary" style="padding: 0.5rem 1rem; margin-left: 1.5rem; color: #fff;">Get Started</a>
         </nav>
       </div>
@@ -50,6 +51,51 @@ import Chatbox from '../components/Chatbox.astro';
               <h3>After</h3>
               <p>Every inquiry runs through a structured intake flow capturing property/project details, budget, and timeline—delivering pre-qualified leads straight to your inbox or pipeline.</p>
             </div>
+              <!-- Inside #proof, after .grid-2 -->
+<div class="pipeline-strip" aria-label="Lead qualification pipeline">
+  <div class="pipeline-step">
+    <div class="step-tag">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M13 6l6 6-6 6"/></svg>
+      01 · Capture
+    </div>
+    <strong>Structured Intake</strong>
+    <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem;">Collects business name, tier interest, and bottleneck upfront.</p>
+  </div>
+  <div class="pipeline-step">
+    <div class="step-tag">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+      02 · Route
+    </div>
+    <strong>Tagged Email Delivery</strong>
+    <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem;">Dispatches via Web3Forms with a filterable subject prefix.</p>
+  </div>
+  <div class="pipeline-step">
+    <div class="step-tag">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      03 · Triage
+    </div>
+    <strong>Dedicated Folder</strong>
+    <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem;">Inbox rules file leads straight into your client label.</p>
+  </div>
+</div>
+
+<div style="margin-top: 2rem;">
+  <div class="lead-preview-card" role="region" aria-label="Sample Lead Preview">
+    <div class="lead-preview-header">
+      <div>
+        <strong>Subject:</strong> [Nexus Lead] New Website Inquiry
+      </div>
+      <span class="lead-badge">Label: Nexus Leads</span>
+    </div>
+    <div class="lead-rows">
+      <div><span>From</span><span>Thabo Mokoena (thabo@sunpeaksolar.co.za)</span></div>
+      <div><span>Business</span><span>SunPeak Solar</span></div>
+      <div><span>Package</span><span>Complete Automation (R35,000)</span></div>
+      <div><span>Add-On</span><span>24/7 Smart FAQ Assistant (+R5,500 setup)</span></div>
+      <div><span>Bottleneck</span><span>Too many unqualified DMs before site surveys</span></div>
+    </div>
+  </div>
+</div>
           </div>
         </div>
       </section>
@@ -131,6 +177,31 @@ import Chatbox from '../components/Chatbox.astro';
             </div>
           </div>
         </div>
+        <!-- Inside #pricing, after .addon-box -->
+<div class="tier3-matrix">
+  <h3 style="margin: 0;">Complete Automation (R35,000) — Full Deliverable Breakdown</h3>
+  <p style="margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem;">
+    Everything in Basic Showroom and Lead Qualification, plus backend workflows and handover:
+  </p>
+  <div class="tier3-grid">
+    <div class="tier3-item">
+      <strong>24/7 Smart FAQ Assistant</strong>
+      <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.88rem;">Instant answers on pricing baselines, service areas, and lead handoff.</p>
+    </div>
+    <div class="tier3-item">
+      <strong>Automated Follow-Up Workflows</strong>
+      <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.88rem;">Structured next-step sequences and webhook/CRM routing for new inquiries.</p>
+    </div>
+    <div class="tier3-item">
+      <strong>Server-Side AI & API Proxy</strong>
+      <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.88rem;">Keeps API keys off the client browser when live model routing is enabled.</p>
+    </div>
+    <div class="tier3-item">
+      <strong>Analytics & Team Handover</strong>
+      <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.88rem;">Conversion tracking setup, inbox filter rules, and recorded walkthrough training.</p>
+    </div>
+  </div>
+</div>
       </section>
 
      <!-- FAQ -->

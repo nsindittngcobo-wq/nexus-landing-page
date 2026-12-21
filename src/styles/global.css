@@ -265,3 +265,117 @@ footer {
   padding: 2rem 0;
   font-size: 0.9rem;
 }
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #f97316;
+  --border: #e2e8f0;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+}
+
+h1, h2, h3, .logo {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.pipeline-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pipeline-step {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.pipeline-step .step-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.lead-preview-card {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border: 1px solid #1e293b;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+.lead-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.lead-badge {
+  background: rgba(249, 115, 22, 0.18);
+  color: #fdba74;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.lead-rows {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.lead-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lead-rows span:first-child {
+  color: #94a3b8;
+}
+
+.tier3-matrix {
+  margin-top: 2rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.tier3-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tier3-item {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.85rem;
+}
