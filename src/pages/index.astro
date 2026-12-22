@@ -12,11 +12,21 @@ import Chatbox from '../components/Chatbox.astro';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk: wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/nds-logo.png" />
   </head>
   <body>
     <header>
       <div class="container nav-wrapper">
-        <a href="#" class="logo">Nexus Digital Systems</a>
+        <a href="#" class="logo" style="display: inline-flex; align-items: center; gap: 0.55rem;">
+          <img
+            src="/nds-logo.png"
+            alt="Nexus Digital Systems 3D NDS logo"
+            width="32"
+            height="32"
+            style="border-radius: 8px; object-fit: cover; flex-shrink: 0;"
+          />
+          <span>Nexus Digital Systems</span>
+        </a>
         <nav>
           <a href="#">Home</a>
           <a href="#proof">Results</a>
@@ -261,16 +271,53 @@ import Chatbox from '../components/Chatbox.astro';
 
     <footer>
       <div class="container">
-        <p>&copy; 2026 Nexus Digital Systems. All rights reserved.</p>
+        <p><strong>Nexus Digital Systems</strong> — Websites that qualify leads while you sleep.</p>
+        <p style="font-size: 0.85rem; opacity: 0.75;">&copy; 2026 Nexus Digital Systems. All rights reserved.</p>
       </div>
     </footer>
 
     <!-- TODO [Chatbox]: Uncomment <Chatbox /> once src/components/Chatbox.astro is added -->
     <Chatbox /> 
 
+    <!-- ...existing <form id="lead-form"> and </main>... -->
+
+    <Chatbox />
+
     <script is:inline>
       const form = document.getElementById('lead-form');
       const statusEl = document.getElementById('form-status');
+      const packageSelect = document.getElementById('package');
+      const addonCheckbox = document.getElementById('addon-chatbot');
+      const addonLabel = document.getElementById('addon-chatbot-label');
+
+      function syncAddonState() {
+        const isCompleteTier = packageSelect?.value === 'Complete Automation (R35,000)';
+        if (!addonCheckbox || !addonLabel) return;
+
+        if (isCompleteTier) {
+          addonCheckbox.checked = false;
+          addonCheckbox.disabled = true;
+          addonLabel.style.opacity = '0.55';
+          addonLabel.style.cursor = 'not-allowed';
+          addonLabel.title = 'Already included in Complete Automation (R35,000)';
+        } else {
+          addonCheckbox.disabled = false;
+          addonLabel.style.opacity = '1';
+          addonLabel.style.cursor = 'pointer';
+          addonLabel.title = '';
+        }
+      }
+
+      packageSelect?.addEventListener('change', syncAddonState);
+      syncAddonState();
+
+      document.querySelectorAll('[data-select-package]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!packageSelect) return;
+          packageSelect.value = btn.getAttribute('data-select-package');
+          syncAddonState();
+        });
+      });
 
       form?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -285,6 +332,7 @@ import Chatbox from '../components/Chatbox.astro';
 
           if (data.success) {
             form.reset();
+            syncAddonState();
             statusEl.textContent = 'Inquiry received. We will reply by email shortly.';
           } else {
             statusEl.textContent = 'Could not send right now. Please try again.';
